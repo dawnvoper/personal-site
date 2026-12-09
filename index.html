@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林小满 · 把好奇心写进屏幕里</title>
+  <meta name="description" content="林小满的个人主页：一名正在成长的前端学习者，记录作品、技能与一些有趣的小实验。">
+  <meta name="theme-color" content="#f3ede2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xm-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#15130f' : '#f3ede2');
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="林小满 · 回到首页">
+        <span class="brand-seal" aria-hidden="true">满</span>
+        <span class="brand-text">林小满<small>LIN XIAOMAN</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主要导航">
+        <a class="nav-link" href="#about">关于</a>
+        <a class="nav-link" href="#skills">技能</a>
+        <a class="nav-link" href="#work">作品</a>
+        <a class="nav-link" href="#contact">联系</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式">
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>FRONT-END LEARNER · SHANGHAI</p>
+          <h1 class="hero-title reveal">把好奇心，<br><span class="mark">写进屏幕</span>里。</h1>
+          <p class="hero-lede reveal">你好，我是<strong>林小满</strong>。一名正在成长的前端学习者，喜欢把想法变成能点、能玩、有温度的网页。</p>
+          <p class="hero-typing reveal">
+            <span class="typing-label">此刻正在</span>
+            <span class="typed" id="typed">搭建这个小小的数字花园</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#work">看看我的作品
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="btn btn-ghost" href="#about">先认识一下</a>
+          </div>
+          <div class="hero-foot reveal">
+            <span class="status"><i aria-hidden="true"></i>开放交流中</span>
+            <span class="local-time">上海 <time id="clock">--:--</time></span>
+          </div>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="art-wrap">
+            <div class="art-frame">
+              <svg class="desk-art" viewBox="0 0 520 620" role="img" aria-labelledby="art-title art-desc">
+                <title id="art-title">我的桌面插画</title>
+                <desc id="art-desc">一扇拱形窗外是清晨的山丘，桌上有一台显示代码的显示器、一盆绿植、一杯咖啡和一摞书。</desc>
+                <rect width="520" height="620" fill="#e6dac5"/>
+                <path d="M0 470h520v150H0z" fill="#ded0b8"/>
+
+                <path d="M110 320V190a150 150 0 0 1 300 0v130Z" fill="#cfdccf"/>
+                <circle cx="345" cy="150" r="44" fill="#d24a2a"/>
+                <path d="M110 275c48-38 88-38 132-8s94 26 168-12v55H110Z" fill="#6f8f76"/>
+                <path d="M110 300c55-30 105-18 145 6s93 24 155-6v20H110Z" fill="#2f5a4c"/>
+
+                <g fill="none" stroke="#f3ede2" stroke-width="4" opacity=".55">
+                  <path d="M260 50v270M110 190h300"/>
+                </g>
+
+                <g stroke="#1d1b16" stroke-width="6" fill="none" stroke-linecap="round">
+                  <path d="M110 70h300"/>
+                </g>
+
+                <path d="M150 470h220v12H150z" fill="#1d1b16"/>
+                <rect x="160" y="292" width="200" height="142" rx="10" fill="#1d1b16"/>
+                <rect x="170" y="302" width="180" height="118" rx="4" fill="#26231d"/>
+                <g fill="#f3ede2">
+                  <rect x="184" y="318" width="52" height="6" rx="3" opacity=".9"/>
+                  <rect x="184" y="334" width="94" height="6" rx="3" opacity=".45"/>
+                  <rect x="184" y="350" width="76" height="6" rx="3" opacity=".45"/>
+                  <rect x="196" y="366" width="62" height="6" rx="3" opacity=".45"/>
+                </g>
+                <g fill="#d24a2a">
+                  <rect x="196" y="382" width="34" height="6" rx="3"/>
+                  <rect x="240" y="382" width="58" height="6" rx="3" opacity=".75"/>
+                </g>
+                <rect x="252" y="434" width="16" height="26" fill="#1d1b16"/>
+                <rect x="228" y="458" width="64" height="8" rx="4" fill="#1d1b16"/>
+
+                <rect x="64" y="468" width="392" height="16" rx="4" fill="#a9714b"/>
+                <rect x="64" y="484" width="392" height="8" fill="#8a5636"/>
+                <rect x="88" y="492" width="12" height="90" fill="#8a5636"/>
+                <rect x="420" y="492" width="12" height="90" fill="#8a5636"/>
+
+                <g>
+                  <rect x="104" y="508" width="86" height="10" rx="5" fill="#1d1b16"/>
+                  <rect x="112" y="496" width="70" height="8" rx="4" fill="#1d1b16" opacity=".8"/>
+                </g>
+
+                <g>
+                  <path d="M366 470v-34c0-12 9-20 20-20h8v54Z" fill="#f3ede2"/>
+                  <path d="M394 438h12a14 14 0 0 1 0 28h-12" fill="none" stroke="#f3ede2" stroke-width="6"/>
+                  <path d="M372 424c-4-8 2-12 0-20M384 424c4-8-2-12 0-20" fill="none" stroke="#f3ede2" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+                </g>
+
+                <g>
+                  <path d="M96 470v-52h44v52Z" fill="#c86a45"/>
+                  <path d="M118 418v-38" stroke="#2f5a4c" stroke-width="4"/>
+                  <path d="M118 396c-26-6-34-26-30-44 18 0 32 10 34 30" fill="#2f5a4c"/>
+                  <path d="M118 388c22-10 28-28 22-44-16 2-26 14-24 30" fill="#6f8f76"/>
+                  <path d="M118 406c-20 0-32-10-36-24 16-4 30 4 36 16" fill="#6f8f76"/>
+                </g>
+
+                <g transform="translate(64 112) rotate(-7)">
+                  <rect width="64" height="30" rx="2" fill="#f3ede2" stroke="#1d1b16" stroke-width="2"/>
+                  <text x="32" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1d1b16">stay curious</text>
+                </g>
+
+                <g fill="#d24a2a">
+                  <circle cx="430" cy="232" r="5"/>
+                  <circle cx="74" cy="352" r="4" opacity=".7"/>
+                </g>
+                <g stroke="#1d1b16" stroke-width="2" opacity=".35">
+                  <path d="M86 246v18M77 255h18"/>
+                  <path d="M442 386v14M435 393h14"/>
+                </g>
+              </svg>
+              <p class="art-caption">我的桌面 <span>·</span> 2026 春</p>
+            </div>
+            <div class="art-badge" aria-hidden="true">OPEN TO<br>COLLAB<span></span></div>
+            <div class="art-stamp" aria-hidden="true">慢慢来<em>比较快</em></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="向下滚动">
+        <span>SCROLL</span><i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JAVASCRIPT</span><i>✦</i><span>GIT</span><i>✦</i><span>FIGMA</span><i>✦</i><span>持续学习</span><i>✦</i>
+        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JAVASCRIPT</span><i>✦</i><span>GIT</span><i>✦</i><span>FIGMA</span><i>✦</i><span>持续学习</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="shell">
+        <div class="section-head reveal">
+          <span class="section-no">01</span>
+          <h2>关于我</h2>
+          <p class="section-sub">在像素与纸张之间，练习表达。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead">我不是那种从小就会写代码的人。真正开始，是因为想给一个喜欢的故事做一个网页。</p>
+            <p>后来发现，前端最迷人的地方是「立刻看到结果」：一行 CSS、一次点击、一个过渡，想法就有了形状。现在我在系统地补基础，也在做一些小而完整的东西。</p>
+            <p>这个网站是我的练习，也是我的数字花园。它会随着我一起长大。</p>
+            <blockquote>“先做出来，再做好。”</blockquote>
+          </div>
+
+          <aside class="about-card reveal" aria-label="快速了解">
+            <div class="card-head"><span>QUICK FACTS</span><span>/ 01</span></div>
+            <dl class="facts">
+              <div><dt>坐标</dt><dd>上海 · 中国</dd></div>
+              <div><dt>专业</dt><dd>数字媒体技术</dd></div>
+              <div><dt>正在学</dt><dd>React · TypeScript</dd></div>
+              <div><dt>小目标</dt><dd>独立交付一个完整产品</dd></div>
+            </dl>
+            <div class="chips" aria-label="关键词">
+              <span>细节控</span><span>胶片摄影</span><span>手冲咖啡</span><span>夜猫子</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="stats reveal">
+          <div><strong>02</strong><span>年 · 自学前端</span></div>
+          <div><strong>12</strong><span>个 · 练习项目</span></div>
+          <div><strong>03</strong><span>次 · 推倒重来</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="shell">
+        <div class="section-head reveal">
+          <span class="section-no">02</span>
+          <h2>技能与工具</h2>
+          <p class="section-sub">还在路上，但每一步都算数。</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skills-intro reveal">
+            <p class="lead">我相信「会用」比「知道」更重要。</p>
+            <p>所以每学一个知识点，我都会做一个小东西去验证它：一个可交互的页面、一段能复用的组件，或者一个可以玩的小游戏。</p>
+            <p class="muted">下面的进度不是考试分数，只是我对自己的诚实评估。</p>
+          </div>
+
+          <div class="skill-list">
+            <div class="skill reveal" data-level="88">
+              <div class="skill-top"><span>HTML / CSS</span><b>88%</b></div>
+              <div class="bar"><i></i></div>
+              <p>语义化结构 · 响应式布局 · 动效与细节</p>
+            </div>
+            <div class="skill reveal" data-level="76">
+              <div class="skill-top"><span>JavaScript</span><b>76%</b></div>
+              <div class="bar"><i></i></div>
+              <p>DOM 操作 · 事件 · 模块化 · 本地存储</p>
+            </div>
+            <div class="skill reveal" data-level="70">
+              <div class="skill-top"><span>Git / GitHub</span><b>70%</b></div>
+              <div class="bar"><i></i></div>
+              <p>版本管理 · 分支 · 提交规范 · Pages 部署</p>
+            </div>
+            <div class="skill reveal" data-level="62">
+              <div class="skill-top"><span>Figma / 视觉</span><b>62%</b></div>
+              <div class="bar"><i></i></div>
+              <p>版式 · 配色 · 组件 · 从设计稿到页面</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbox reveal">
+          <span class="toolbox-title">TOOLBOX</span>
+          <div class="tool-chips">
+            <span>VS Code</span><span>Git</span><span>Chrome DevTools</span><span>Figma</span><span>Vite</span><span>React（学习中）</span><span>Notion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="section-head reveal">
+          <span class="section-no">03</span>
+          <h2>一些作品</h2>
+          <p class="section-sub">做得不大，但都是亲手做完的。</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="project project-wide reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock mock-notes">
+                <div class="mock-bar"><i></i><i></i><i></i><span>moji — notes</span></div>
+                <div class="mock-app">
+                  <div class="mock-side">
+                    <b>墨迹</b>
+                    <span class="side-item is-on"></span>
+                    <span class="side-item"></span>
+                    <span class="side-item"></span>
+                    <span class="side-item short"></span>
+                  </div>
+                  <div class="mock-main">
+                    <div class="mock-note-title">今天的灵感</div>
+                    <div class="mock-line w80"></div>
+                    <div class="mock-line w62"></div>
+                    <div class="mock-line w74"></div>
+                    <div class="mock-cards">
+                      <div><span></span><i></i></div>
+                      <div><span></span><i></i></div>
+                      <div><span></span><i></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>网页 · 2025</span><span>01</span></div>
+              <h3>墨迹 · 极简笔记</h3>
+              <p>一个本地优先的笔记小应用：打开就能写，自动保存，支持标签和搜索。是我第一次完整处理「状态」这件事。</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span></div>
+              <button class="text-link" type="button" data-open-project="notes">查看项目
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock mock-gallery">
+                <div class="g-tile g1"><span>01</span></div>
+                <div class="g-tile g2"><span>02</span></div>
+                <div class="g-tile g3"><span>03</span></div>
+                <div class="g-tile g4"><span>04</span></div>
+                <div class="g-tile g5"><span>05</span></div>
+                <div class="g-tile g6"><span>06</span></div>
+                <p class="g-caption">FILM DIARY / 2025</p>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>网页 · 2025</span><span>02</span></div>
+              <h3>拾光 · 摄影画廊</h3>
+              <p>给朋友的胶片照片做的一个安静画廊。重点练习了 CSS Grid、图片比例和打开大图的动效。</p>
+              <div class="tags"><span>CSS Grid</span><span>响应式</span><span>动效</span></div>
+              <button class="text-link" type="button" data-open-project="gallery">查看项目
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock mock-reading">
+                <div class="r-head"><span>READING LOG</span><b>42h</b></div>
+                <div class="r-grid" id="heatmap"></div>
+                <div class="r-legend"><span>少</span><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>多</span></div>
+                <p class="r-note">2025 · 每天读一点</p>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>小工具 · 2024</span><span>03</span></div>
+              <h3>字里行间 · 阅读打卡</h3>
+              <p>记录每天阅读时长的小工具，用一张热力图回头看自己的坚持。数据来自一次小小的实验。</p>
+              <div class="tags"><span>JavaScript</span><span>数据可视化</span><span>localStorage</span></div>
+              <button class="text-link" type="button" data-open-project="reading">查看项目
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>04 / CONTACT</p>
+          <h2>一起做点<br><em>有趣的事。</em></h2>
+          <p class="contact-lede">如果你也在学习前端，或者想一起做个小项目，欢迎写信给我。聊聊想法，或者只是打个招呼，都可以。</p>
+          <div class="contact-actions">
+            <button class="email-copy" type="button" data-copy="xiaoman@example.com">
+              <span>xiaoman@example.com</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+            <a class="btn btn-light" href="mailto:xiaoman@example.com">写封邮件</a>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/xiaoman-lin" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+            <a href="https://gitee.com/xiaoman-lin" target="_blank" rel="noopener noreferrer">Gitee <span>↗</span></a>
+          </div>
+        </div>
+
+        <aside class="contact-card reveal" aria-label="联络信息">
+          <div class="contact-card-head"><span>AVAILABILITY</span><i aria-hidden="true"></i></div>
+          <p class="availability">目前开放<br><strong>交流 / 合作 / 内推</strong></p>
+          <dl class="facts facts-light">
+            <div><dt>回复时间</dt><dd>通常 24 小时内</dd></div>
+            <div><dt>所在时区</dt><dd>UTC+8 · 上海</dd></div>
+            <div><dt>适合聊</dt><dd>前端 · 设计 · 摄影</dd></div>
+          </dl>
+          <p class="contact-note">“慢一点没关系，方向对就好。”</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© <span id="year">2026</span> 林小满 · 用 HTML / CSS / JavaScript 手写</p>
+      <p class="footer-meta">版本管理 <span>Git</span> · 保持好奇</p>
+      <a class="back-to-top" href="#top" aria-label="回到顶部">TOP <span>↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" aria-label="关闭">
+        <span></span><span></span>
+      </button>
+      <p class="modal-kicker" id="modal-kicker"></p>
+      <h3 id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <ul class="modal-points" id="modal-points"></ul>
+      <div class="tags" id="modal-tags"></div>
+      <p class="modal-note">练习项目 · 代码可复现 · 持续迭代中</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
