@@ -1,4 +1,4 @@
-# 林小满 · 个人主页
+﻿# 姜韵哲 · 个人主页
 
 一个纯静态的个人主页：手写 HTML / CSS / JavaScript，没有框架、没有构建步骤、没有外部字体依赖。
 
@@ -44,7 +44,7 @@ personal-site/
 
 ## 自定义
 
-1. 把「林小满」替换成你的名字，修改 `index.html` 中的简介、邮箱和社交链接。
+1. 把「姜韵哲」替换成你的名字，修改 `index.html` 中的简介、邮箱和社交链接。
 2. 颜色集中在 `assets/css/style.css` 顶部的 `:root` 变量里。
 3. 项目详情在 `assets/js/main.js` 的 `projects` 对象里维护。
 4. 小游戏的 8 个汉字在 `assets/js/main.js` 的 `characters` 数组里。

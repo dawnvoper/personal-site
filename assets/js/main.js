@@ -1,5 +1,5 @@
-/* ==========================================================================
-   林小满 · 个人主页
+﻿/* ==========================================================================
+   姜韵哲 · 个人主页
    原生 JavaScript，无依赖
    ========================================================================== */
 (function () {
@@ -31,7 +31,7 @@
       themeMeta.setAttribute('content', theme === 'dark' ? '#15130f' : '#f3ede2');
     }
     if (persist) {
-      try { localStorage.setItem('xm-theme', theme); } catch (e) { }
+      try { localStorage.setItem('jz-theme', theme); } catch (e) { }
     }
   }
 
@@ -362,7 +362,7 @@
     var confettiHost = $('#game-confetti');
     var restartBtn = $('#game-restart');
     var winRestartBtn = $('#win-restart');
-    var bestKey = 'xm-memory-best';
+    var bestKey = 'jz-memory-best';
     var characters = ['山', '川', '风', '月', '花', '鸟', '鱼', '云'];
 
     var state = {
