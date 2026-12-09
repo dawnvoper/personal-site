@@ -5,7 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>林小满 · 把好奇心写进屏幕里</title>
   <meta name="description" content="林小满的个人主页：一名正在成长的前端学习者，记录作品、技能与一些有趣的小实验。">
+  <meta name="author" content="林小满">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="林小满 · 把好奇心写进屏幕里">
+  <meta property="og:description" content="一名正在成长的前端学习者，记录作品、技能与一些有趣的小实验。">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#f3ede2">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "林小满",
+      "jobTitle": "前端学习者",
+      "description": "正在成长的前端学习者，喜欢把想法变成能点、能玩、有温度的网页。",
+      "address": { "@type": "PostalAddress", "addressLocality": "上海", "addressCountry": "CN" },
+      "knowsAbout": ["HTML", "CSS", "JavaScript", "Git", "Figma"]
+    }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -33,10 +50,16 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="主要导航">
+        <p class="nav-hint" aria-hidden="true">MENU / 导航</p>
         <a class="nav-link" href="#about">关于</a>
         <a class="nav-link" href="#skills">技能</a>
         <a class="nav-link" href="#work">作品</a>
+        <a class="nav-link" href="#play">游戏</a>
         <a class="nav-link" href="#contact">联系</a>
+        <div class="nav-foot">
+          <a href="mailto:xiaoman@example.com">xiaoman@example.com</a>
+          <span>上海 · UTC+8</span>
+        </div>
       </nav>
 
       <div class="header-tools">
@@ -349,10 +372,62 @@
       </div>
     </section>
 
+    <section class="section section-alt game-section" id="play">
+      <div class="shell">
+        <div class="section-head reveal">
+          <span class="section-no">04</span>
+          <h2>停一下，玩个游戏</h2>
+          <p class="section-sub">八对汉字，看看你需要几次翻牌。</p>
+        </div>
+
+        <div class="game-grid">
+          <div class="game-copy reveal">
+            <p class="game-kicker">A SMALL MEMORY GAME</p>
+            <p class="game-lead">先记住，再翻牌。</p>
+            <p class="game-desc">这是一个用原生 JavaScript 写的小游戏。没有 canvas，也没有库——只有 16 张卡片、8 个汉字，和一点点记忆力。</p>
+
+            <div class="game-hud" aria-live="polite">
+              <div><span>步数</span><b id="game-moves">0</b></div>
+              <div><span>时间</span><b id="game-time">00:00</b></div>
+              <div><span>最佳</span><b id="game-best">--</b></div>
+            </div>
+
+            <ol class="game-rules">
+              <li><span>01</span>点击卡片翻开，一次只能翻两张。</li>
+              <li><span>02</span>翻开相同的汉字，它们会留在桌面上。</li>
+              <li><span>03</span>全部配对成功即通关，步数越少越厉害。</li>
+            </ol>
+
+            <button class="btn btn-ghost game-restart" id="game-restart" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 5.7M4 4v7h7"></path></svg>
+              重新开始
+            </button>
+            <p class="game-note">最佳记录只保存在当前浏览器里。</p>
+          </div>
+
+          <div class="game-board-wrap reveal">
+            <div class="game-board-head">
+              <span>MEMORY / 记忆翻牌</span>
+              <span>8 PAIRS · 16 CARDS</span>
+            </div>
+            <div class="game-board" id="game-board" role="group" aria-label="记忆翻牌游戏棋盘"></div>
+            <div class="game-confetti" id="game-confetti" aria-hidden="true"></div>
+            <div class="game-win" id="game-win" role="status" aria-live="polite" hidden>
+              <p class="win-kicker">ALL MATCHED</p>
+              <h3>通关！</h3>
+              <p class="win-stats"><strong id="win-moves">0</strong> 步 · <span id="win-time">00:00</span></p>
+              <p class="win-record" id="win-record"></p>
+              <button class="btn btn-primary" id="win-restart" type="button">再来一局</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="shell contact-grid">
         <div class="contact-copy reveal">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>04 / CONTACT</p>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>05 / CONTACT</p>
           <h2>一起做点<br><em>有趣的事。</em></h2>
           <p class="contact-lede">如果你也在学习前端，或者想一起做个小项目，欢迎写信给我。聊聊想法，或者只是打个招呼，都可以。</p>
           <div class="contact-actions">

@@ -211,7 +211,7 @@
 
   /* ---------- Active nav link ---------- */
   var navLinks = $$('.nav-link');
-  var sectionIds = ['about', 'skills', 'work', 'contact'];
+  var sectionIds = ['about', 'skills', 'work', 'play', 'contact'];
   var sections = sectionIds
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
@@ -346,6 +346,220 @@
       body.style.overflow = '';
     });
   }
+
+  /* ---------- Memory game ---------- */
+  (function initMemoryGame() {
+    var board = $('#game-board');
+    if (!board) return;
+
+    var movesEl = $('#game-moves');
+    var timeEl = $('#game-time');
+    var bestEl = $('#game-best');
+    var winPanel = $('#game-win');
+    var winMoves = $('#win-moves');
+    var winTime = $('#win-time');
+    var winRecord = $('#win-record');
+    var confettiHost = $('#game-confetti');
+    var restartBtn = $('#game-restart');
+    var winRestartBtn = $('#win-restart');
+    var bestKey = 'xm-memory-best';
+    var characters = ['山', '川', '风', '月', '花', '鸟', '鱼', '云'];
+
+    var state = {
+      first: null,
+      second: null,
+      lock: false,
+      moves: 0,
+      matched: 0,
+      seconds: 0,
+      timer: null,
+      started: false
+    };
+
+    function shuffle(items) {
+      var deck = items.slice();
+      for (var i = deck.length - 1; i > 0; i -= 1) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = deck[i];
+        deck[i] = deck[j];
+        deck[j] = temp;
+      }
+      return deck;
+    }
+
+    function formatTime(total) {
+      var minutes = Math.floor(total / 60);
+      var seconds = total % 60;
+      return String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+    }
+
+    function readBest() {
+      try {
+        var value = JSON.parse(localStorage.getItem(bestKey));
+        if (value && typeof value.moves === 'number' && typeof value.seconds === 'number') return value;
+      } catch (e) { }
+      return null;
+    }
+
+    function renderBest() {
+      var best = readBest();
+      if (!bestEl) return;
+      bestEl.textContent = best ? best.moves + ' 步' : '--';
+      bestEl.title = best ? '最佳成绩：' + best.moves + ' 步 · ' + formatTime(best.seconds) : '还没有记录';
+    }
+
+    function updateHud() {
+      if (movesEl) movesEl.textContent = String(state.moves);
+      if (timeEl) timeEl.textContent = formatTime(state.seconds);
+    }
+
+    function stopTimer() {
+      if (state.timer) {
+        window.clearInterval(state.timer);
+        state.timer = null;
+      }
+    }
+
+    function startTimer() {
+      if (state.started) return;
+      state.started = true;
+      state.timer = window.setInterval(function () {
+        state.seconds += 1;
+        if (timeEl) timeEl.textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    function burstConfetti() {
+      if (!confettiHost || reduceMotion) return;
+      confettiHost.innerHTML = '';
+      var colors = ['var(--accent)', 'var(--accent-2)', '#d8a53f', 'var(--ink)'];
+      for (var i = 0; i < 28; i += 1) {
+        var piece = document.createElement('i');
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = Math.random() * 0.6 + 's';
+        piece.style.animationDuration = 1.6 + Math.random() * 0.9 + 's';
+        piece.style.width = 4 + Math.random() * 5 + 'px';
+        piece.style.height = 8 + Math.random() * 8 + 'px';
+        confettiHost.appendChild(piece);
+      }
+      window.setTimeout(function () { confettiHost.innerHTML = ''; }, 3000);
+    }
+
+    function saveBest(moves, seconds) {
+      var previous = readBest();
+      var isRecord = !previous || moves < previous.moves || (moves === previous.moves && seconds < previous.seconds);
+      if (!isRecord) return false;
+      try {
+        localStorage.setItem(bestKey, JSON.stringify({ moves: moves, seconds: seconds }));
+      } catch (e) { }
+      return true;
+    }
+
+    function win() {
+      stopTimer();
+      var isRecord = saveBest(state.moves, state.seconds);
+      if (winMoves) winMoves.textContent = String(state.moves);
+      if (winTime) winTime.textContent = formatTime(state.seconds);
+      if (winRecord) winRecord.textContent = isRecord ? '★ 新纪录' : '再试一次，也许更快';
+      renderBest();
+      if (winPanel) winPanel.hidden = false;
+      burstConfetti();
+      if (winRestartBtn) window.setTimeout(function () { winRestartBtn.focus({ preventScroll: true }); }, 220);
+    }
+
+    function resetCard(card) {
+      card.classList.remove('is-flipped', 'is-matched', 'is-mismatch');
+      card.setAttribute('aria-label', '第 ' + (Number(card.getAttribute('data-index')) + 1) + ' 张卡片，未翻开');
+    }
+
+    function buildBoard() {
+      stopTimer();
+      state.first = null;
+      state.second = null;
+      state.lock = false;
+      state.moves = 0;
+      state.matched = 0;
+      state.seconds = 0;
+      state.started = false;
+      if (winPanel) winPanel.hidden = true;
+      if (confettiHost) confettiHost.innerHTML = '';
+      updateHud();
+      board.innerHTML = '';
+
+      var deck = shuffle(characters.concat(characters));
+      deck.forEach(function (character, index) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'memory-card';
+        card.setAttribute('data-character', character);
+        card.setAttribute('data-index', String(index));
+        card.setAttribute('aria-label', '第 ' + (index + 1) + ' 张卡片，未翻开');
+        card.innerHTML =
+          '<span class="memory-inner">' +
+            '<span class="memory-face memory-front">' +
+              '<span class="front-mark" aria-hidden="true">✦</span>' +
+              '<span class="front-index" aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</span>' +
+            '</span>' +
+            '<span class="memory-face memory-back" aria-hidden="true">' + character + '</span>' +
+          '</span>';
+        card.addEventListener('click', function () { flip(card); });
+        board.appendChild(card);
+      });
+    }
+
+    function flip(card) {
+      if (state.lock) return;
+      if (card.classList.contains('is-flipped') || card.classList.contains('is-matched')) return;
+
+      if (!state.started) startTimer();
+      card.classList.add('is-flipped');
+      card.setAttribute('aria-label', '已翻开：' + card.getAttribute('data-character'));
+
+      if (!state.first) {
+        state.first = card;
+        return;
+      }
+
+      state.second = card;
+      state.moves += 1;
+      updateHud();
+      state.lock = true;
+
+      var firstCard = state.first;
+      var secondCard = state.second;
+
+      if (firstCard.getAttribute('data-character') === secondCard.getAttribute('data-character')) {
+        window.setTimeout(function () {
+          firstCard.classList.add('is-matched');
+          secondCard.classList.add('is-matched');
+          state.first = null;
+          state.second = null;
+          state.lock = false;
+          state.matched += 1;
+          if (state.matched === characters.length) win();
+        }, 380);
+      } else {
+        window.setTimeout(function () {
+          firstCard.classList.add('is-mismatch');
+          secondCard.classList.add('is-mismatch');
+          window.setTimeout(function () {
+            resetCard(firstCard);
+            resetCard(secondCard);
+            state.first = null;
+            state.second = null;
+            state.lock = false;
+          }, 480);
+        }, 540);
+      }
+    }
+
+    if (restartBtn) restartBtn.addEventListener('click', buildBoard);
+    if (winRestartBtn) winRestartBtn.addEventListener('click', buildBoard);
+
+    renderBest();
+    buildBoard();
+  })();
 
   /* ---------- Copy email ---------- */
   var toast = $('#toast');
